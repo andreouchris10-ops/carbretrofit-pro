@@ -1322,6 +1322,69 @@ st.markdown("""
     </div>
     """, unsafe_allow_html=True)
 
+# =========================================================================
+# QUICK START: ONE-CLICK DEMO PROJECT (for first-time viewers, e.g. professors)
+# =========================================================================
+DEMO_SCENARIO_A = {
+    "class_a": "C30/37 Concrete Strength Class (Heavy Jacketing)", "conc_a": 85.0, "rebar_a": 4200.0,
+    "steel_type_a": "Virgin Structural Steel Profiles (Basic Oxygen Furnace - BOF)", "sec_a": 3200.0,
+    "frp_type_a": "Carbon Fiber Reinforced Polymer System (CFRP + Epoxy Resin)", "frp_a": 180.0, "clt_a": 0.0,
+    "ins_type_a": "Expanded Polystyrene Board (EPS Thermal Core)", "ins_a": 420.0,
+    "gyp_type_a": "Standard Gypsum Board (EN 520 Type A, 12.5mm)", "gyp_a": 2800.0,
+    "mor_type_a": "Cement Mortar / Plaster (Standard Render Mix)", "mor_a": 6000.0,
+    "bri_type_a": "Clay Brick / Hollow Fired Clay Block", "bri_a": 18000.0,
+    "aac_type_a": "Autoclaved Aerated Concrete (AAC) Block", "aac_a": 0.0,
+    "gla_type_a": "Standard Float Glass / Double-Glazing Unit", "gla_a": 950.0,
+    "alu_type_a": "Virgin Aluminium Window Frame (EU Average, BOF)", "alu_a": 420.0,
+    "pu_type_a": "Polyurethane / PIR Rigid Foam Board", "pu_a": 300.0,
+    "asp_type_a": "Standard Asphalt Concrete (Road / Pavement Mix)", "asp_a": 4000.0,
+}
+DEMO_SCENARIO_B = {
+    "class_b": "C25/30 Concrete Strength Class (Structural Grade)", "conc_b": 60.0, "rebar_b": 3000.0,
+    "steel_type_b": "Recycled Structural Steel Profiles (Electric Arc Furnace - EAF)", "sec_b": 2000.0,
+    "frp_type_b": "Glass Fiber Reinforced Polymer System (GFRP + Epoxy Resin)", "frp_b": 150.0, "clt_b": 45.0,
+    "ins_type_b": "Rockwool / Stonewool (Mineral Core)", "ins_b": 420.0,
+    "gyp_type_b": "Standard Gypsum Board (EN 520 Type A, 12.5mm)", "gyp_b": 2400.0,
+    "mor_type_b": "Cement Mortar / Plaster (Standard Render Mix)", "mor_b": 4500.0,
+    "bri_type_b": "Clay Brick / Hollow Fired Clay Block", "bri_b": 0.0,
+    "aac_type_b": "Autoclaved Aerated Concrete (AAC) Block", "aac_b": 14000.0,
+    "gla_type_b": "Standard Float Glass / Double-Glazing Unit", "gla_b": 950.0,
+    "alu_type_b": "Virgin Aluminium Window Frame (EU Average, BOF)", "alu_b": 420.0,
+    "pu_type_b": "Polyurethane / PIR Rigid Foam Board", "pu_b": 300.0,
+    "asp_type_b": "Standard Asphalt Concrete (Road / Pavement Mix)", "asp_b": 4000.0,
+}
+DEMO_ALL_KEYS = list(DEMO_SCENARIO_A.keys()) + list(DEMO_SCENARIO_B.keys())
+
+st.markdown("""
+    <div style="background: linear-gradient(120deg, rgba(15,23,42,0.96) 0%, rgba(30,58,138,0.94) 140%);
+                border-radius: 26px; padding: 28px 32px; margin-bottom: 28px;
+                display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+                box-shadow: 0 20px 40px -18px rgba(30,58,138,0.4);">
+        <div>
+            <div style="color:#93c5fd; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">✨ First time here?</div>
+            <div style="font-family:'Sora',sans-serif; color:#ffffff; font-size:17px; font-weight:700;">Load a sample retrofit project to see the full comparison in action — no data entry needed.</div>
+        </div>
+    </div>
+""", unsafe_allow_html=True)
+
+qs_col1, qs_col2, qs_col3 = st.columns([1.4, 1, 3])
+with qs_col1:
+    if st.button("🎬 Load Sample Project", use_container_width=True, type="primary"):
+        for k, v in {**DEMO_SCENARIO_A, **DEMO_SCENARIO_B}.items():
+            st.session_state[k] = v
+        st.session_state["_demo_loaded"] = True
+        st.rerun()
+with qs_col2:
+    if st.button("🗑️ Reset All Inputs", use_container_width=True):
+        for k in DEMO_ALL_KEYS:
+            if k in st.session_state:
+                del st.session_state[k]
+        st.session_state["_demo_loaded"] = False
+        st.rerun()
+with qs_col3:
+    if st.session_state.get("_demo_loaded"):
+        st.success("✅ Sample project loaded — a 3-storey concrete office retrofit, comparing a standard baseline (Scenario A) against a low-carbon redesign (Scenario B). Scroll down to explore, or export a report directly.")
+
 # --- SESSION STATE: SCENARIO HISTORY (for comparing more than 2 scenarios) ---
 if "scenario_history" not in st.session_state:
     st.session_state.scenario_history = []
