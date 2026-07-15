@@ -5,6 +5,7 @@ from io import BytesIO
 from datetime import datetime
 import uuid
 import hashlib
+import urllib.parse
 import pandas as pd
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
@@ -1206,6 +1207,38 @@ st.markdown("""
         letter-spacing: 0.4px;
     }
 
+    /* ---------- EARLY ACCESS CTA ---------- */
+    .early-access-card {
+        background: linear-gradient(135deg, rgba(15,23,42,0.97) 0%, rgba(30,58,138,0.95) 100%);
+        border-radius: 28px;
+        padding: 40px 45px;
+        margin: 30px 0;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 25px 50px -20px rgba(30,58,138,0.45);
+    }
+    .early-access-card::before {
+        content: '';
+        position: absolute;
+        width: 260px; height: 260px;
+        top: -110px; right: -60px;
+        background: radial-gradient(circle, rgba(16,185,129,0.3) 0%, transparent 70%);
+        animation: floatGlow 8s ease-in-out infinite;
+        pointer-events: none;
+    }
+    .early-access-eyebrow {
+        color: #6ee7b7; font-size: 11px; font-weight: 800; text-transform: uppercase;
+        letter-spacing: 1.2px; margin-bottom: 8px; position: relative; z-index: 2;
+    }
+    .early-access-title {
+        font-family: 'Sora', sans-serif; color: #ffffff; font-size: 22px; font-weight: 800;
+        margin-bottom: 8px; position: relative; z-index: 2;
+    }
+    .early-access-desc {
+        color: #cbd5e1; font-size: 14px; max-width: 620px; line-height: 1.6;
+        position: relative; z-index: 2; margin-bottom: 4px;
+    }
+
     /* ---------- RESPONSIVE ---------- */
     @media (max-width: 1100px) {
         .feature-strip { grid-template-columns: 1fr; }
@@ -2273,6 +2306,35 @@ st.markdown("""
         </div>
     </div>
     """, unsafe_allow_html=True)
+
+# --- EARLY ACCESS / INTEREST CAPTURE (functional, no backend required) ---
+# IMPORTANT: replace this with your real email address before deploying.
+DEVELOPER_EMAIL = "andreou.chris10@gmail.com"
+
+st.markdown("""
+    <div class="early-access-card">
+        <div class="early-access-eyebrow">🚀 Building Something Real</div>
+        <div class="early-access-title">Interested in early access, collaboration, or feedback?</div>
+        <div class="early-access-desc">CarbRetrofit™ is an actively evolving project. If you're a structural or sustainability engineer, researcher, or educator with thoughts on this tool — good, bad, or "here's what's missing" — I'd genuinely like to hear from you.</div>
+    </div>
+""", unsafe_allow_html=True)
+
+ea_col1, ea_col2 = st.columns(2)
+with ea_col1:
+    ea_name = st.text_input("Your name", key="ea_name", placeholder="e.g. Maria Papadopoulou")
+    ea_role = st.text_input("Your role / organisation (optional)", key="ea_role", placeholder="e.g. Structural Engineer, XYZ Consulting")
+with ea_col2:
+    ea_message = st.text_area("What's on your mind?", key="ea_message", height=110,
+                                placeholder="e.g. I'd love to try this on a real project, or: here's a material factor you're missing...")
+
+mailto_subject = urllib.parse.quote(f"CarbRetrofit interest — {ea_name or 'Anonymous'}")
+mailto_body = urllib.parse.quote(
+    f"Name: {ea_name}\nRole/Organisation: {ea_role}\n\nMessage:\n{ea_message}"
+)
+mailto_link = f"mailto:{DEVELOPER_EMAIL}?subject={mailto_subject}&body={mailto_body}"
+
+st.link_button("📧 Send This to the Developer", mailto_link, use_container_width=False, type="primary")
+st.caption("This opens your own email app with the message pre-filled — nothing is sent automatically, and no data is stored by this tool.")
 
 st.markdown("""
     <div class="footer-container">
